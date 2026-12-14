@@ -7,6 +7,7 @@ export type BookArticle = {
   articleType: string;
   genre: string;
   excerpt: string;
+  coverImage?: unknown;
   publishedAt?: string;
   featured?: boolean;
   bookTitle?: string;
@@ -17,7 +18,7 @@ export type BookArticle = {
   body?: unknown[];
 };
 
-const articleFields = `_id, title, "slug": slug.current, articleType, genre, excerpt, publishedAt, featured, bookTitle, bookAuthor, rating, spoilerFree, tags, body`;
+const articleFields = `_id, title, "slug": slug.current, articleType, genre, excerpt, coverImage, publishedAt, featured, bookTitle, bookAuthor, rating, spoilerFree, tags, body`;
 
 export async function getPublishedArticles(limit = 12): Promise<BookArticle[]> {
   if (!sanityClient) return [];
