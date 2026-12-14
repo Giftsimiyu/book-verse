@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { PortableText } from "@portabletext/react";
 import { getArticleBySlug } from "@/lib/sanity/queries";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,9 +28,7 @@ export default async function ArticlePage({ params }: Props) {
         <h1>{article.title}</h1>
         <p className="article-excerpt">{article.excerpt}</p>
         {article.bookTitle && <p className="article-bookline">{article.bookTitle}{article.bookAuthor ? ` · ${article.bookAuthor}` : ""}{typeof article.rating === "number" ? ` · ${article.rating}/5` : ""}</p>}
-        <div className="article-prose">
-          <p>Article content is stored in the Book Verse editorial studio. The full rich-text renderer will be added in the next content presentation pass.</p>
-        </div>
+        {article.body?.length ? <div className="article-prose"><PortableText value={article.body as never[]} /></div> : <div className="article-prose"><p>This article is published, but its body has not been added yet.</p></div>}
         <Link href="/reading-room" className="genre-button">Back to the Reading Room</Link>
       </article>
     </main>
